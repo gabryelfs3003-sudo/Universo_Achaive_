@@ -1,11 +1,17 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Zack | Universo Archaive</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   background: #09070d;
   color: white;
@@ -13,46 +19,207 @@ body {
   margin: 0;
   padding: 25px;
 }
+
 main {
   max-width: 750px;
   margin: auto;
 }
+
 h1 {
   color: #b56aff;
-  font-size: 42px;
+  font-size: 48px;
+  margin-bottom: 5px;
 }
+
+h2 {
+  color: #c58aff;
+  border-bottom: 1px solid #673b91;
+  padding-bottom: 8px;
+}
+
 .card {
   background: #17121f;
   border: 1px solid #673b91;
   border-radius: 12px;
   padding: 20px;
   margin-top: 20px;
+  line-height: 1.7;
 }
-a { color: #bd8aff; }
+
+a {
+  color: #bd8aff;
+  text-decoration: none;
+}
+
+a:hover {
+  color: white;
+}
+
+.foto {
+  width: 100%;
+  max-width: 380px;
+  display: block;
+  margin: 20px auto;
+  border-radius: 12px;
+  border: 2px solid #673b91;
+}
+
+.tag {
+  display: inline-block;
+  background: #38204f;
+  color: #d8b2ff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin: 4px;
+}
+
+footer {
+  text-align: center;
+  color: #8d789f;
+  margin-top: 35px;
+  font-size: 13px;
+}
 </style>
 </head>
+
 <body>
+
 <main>
+
 <a href="index.html">← Voltar ao início</a>
+
+<header>
 <h1>ZACK</h1>
 <p>ARQUIVO DE PERSONAGEM Nº 001</p>
+<span class="tag">PERSONAGEM ORIGINAL</span>
+<span class="tag">UNIVERSO ARCHIEVE</span>
+</header>
 
+<!-- IMAGEM PRINCIPAL -->
 <div class="card">
-<h2>Informações</h2>
-<p><b>Nome:</b> Zack</p>
-<p><b>Idade:</b> A definir</p>
-<p><b>Personalidade:</b> A definir</p>
+<h2>Imagem do personagem</h2>
+
+<img
+src="zack.webp"
+alt="Imagem do Zack"
+class="foto"
+>
+
 </div>
 
+<!-- INFORMAÇÕES -->
+<div class="card">
+<h2>Informações gerais</h2>
+
+<p><b>Nome:</b> Zack</p>
+<p><b>Idade:</b> 19 anos</p>
+<p><b>Gênero:</b> Masculino</p>
+<p><b>Estilo musical favorito:</b> Hip Hop</p>
+
+</div>
+
+<!-- PERSONALIDADE -->
+<div class="card">
+<h2>Personalidade</h2>
+
+<p>
+Zack é um cara tranquilo, lerdo e que geralmente
+não tem muita pressa para fazer as coisas.
+</p>
+
+<p>
+Ele gosta de ficar na dele, curtir suas músicas
+e aproveitar o tempo do próprio jeito.
+Apesar de ser calmo, tem opiniões fortes
+sobre o mundo e não gosta de injustiças.
+</p>
+
+</div>
+
+<!-- APARÊNCIA -->
+<div class="card">
+<h2>Aparência</h2>
+
+<p>
+Zack possui olhos castanho-escuros e cabelo preto
+com luzes roxas.
+</p>
+
+<p>Seu visual é composto por:</p>
+
+<ul>
+<li>Camiseta oversized roxa.</li>
+<li>Blusa preta por baixo da camiseta.</li>
+<li>Calça baggy preta rasgada.</li>
+<li>Tênis preto, branco e dourado.</li>
+<li>Cabelo preto com luzes roxas.</li>
+</ul>
+
+</div>
+
+<!-- HISTÓRIA -->
 <div class="card">
 <h2>História</h2>
-<p>Em breve...</p>
+
+<p>
+Zack é um garoto de 19 anos que cresceu com a rua.
+Desde cedo, aprendeu a enxergar o mundo de uma
+maneira diferente e começou a apreciar a arte
+e a cultura das ruas.
+</p>
+
+<p>
+Com o passar do tempo, desenvolveu uma grande
+paixão pelo Hip Hop, que se tornou muito mais
+do que apenas um estilo musical: virou parte
+da sua identidade.
+</p>
+
+<p>
+Zack odeia a ditadura e a injustiça.
+Ele acredita na liberdade de expressão e vê
+na arte uma maneira de mostrar sua visão
+sobre o mundo.
+</p>
+
+<p>
+Para ele, o Hip Hop representa cultura,
+identidade e resistência.
+</p>
+
 </div>
 
+<!-- GOSTOS -->
+<div class="card">
+<h2>Gostos e interesses</h2>
+
+<ul>
+<li>Hip Hop.</li>
+<li>Arte de rua.</li>
+<li>Cultura underground.</li>
+<li>Liberdade de expressão.</li>
+</ul>
+
+</div>
+
+<!-- GALERIA -->
 <div class="card">
 <h2>Galeria</h2>
-<p>Imagens do Zack serão adicionadas aqui.</p>
+
+<p>
+Outras imagens, poses e expressões de Zack
+serão adicionadas futuramente.
+</p>
+
 </div>
+
+<footer>
+UNIVERSO_ARCHAIVE_ • ARQUIVO Nº 001
+</footer>
+
 </main>
+
 </body>
 </html>
+```
