@@ -1,1 +1,350 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Galeria | Universo_Archaive_</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* CABEÇALHO */
+
+header {
+    padding: 28px 18px;
+    text-align: center;
+    background: #000;
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, #168cff, #ff55b8) 1;
+}
+
+header h1 {
+    background: linear-gradient(90deg, #168cff, #ff55b8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #bbb;
+}
+
+.voltar {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 18px;
+    color: white;
+    background: linear-gradient(90deg, #168cff, #ff55b8);
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* CONTEÚDO */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #168cff, #ff55b8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* FILTROS */
+
+.filtros {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filtros button {
+    background: #080808;
+    color: white;
+    border: 1px solid #555;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.filtros button.ativo,
+.filtros button:hover {
+    border-color: transparent;
+    background: linear-gradient(90deg, #168cff, #ff55b8);
+}
+
+/* GALERIA */
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+.item {
+    padding: 3px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #168cff, #ff55b8);
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 0 10px rgba(22, 140, 255, .18);
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 18px rgba(255, 85, 184, .5);
+}
+
+.conteudo {
+    overflow: hidden;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #101827, #21101e);
+}
+
+.item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.item p {
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    background: linear-gradient(90deg, #168cff, #ff55b8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* MENSAGEM VAZIA */
+
+.vazio {
+    color: #aaa;
+    text-align: center;
+    padding: 30px;
+    display: none;
+}
+
+/* IMAGEM AMPLIADA */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.95);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.aberto {
+    display: flex;
+}
+
+.modal img {
+    max-width: 95%;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 3px solid transparent;
+    border-image: linear-gradient(135deg, #168cff, #ff55b8) 1;
+}
+
+.fechar {
+    position: absolute;
+    top: 18px;
+    right: 25px;
+    font-size: 35px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* CELULAR */
+
+@media(max-width: 480px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .item img {
+        height: 190px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>UNIVERSO_ARCHAIVE_</h1>
+    <p>Galeria de personagens</p>
+
+    <a class="voltar" href="index.html">
+        ← Voltar ao início
+    </a>
+</header>
+
+<main>
+
+    <h2>Galeria de imagens</h2>
+
+    <div class="filtros">
+        <button class="ativo" data-filtro="todos">Todos</button>
+        <button data-filtro="Zack">Zack</button>
+        <button data-filtro="Noah">Noah</button>
+        <button data-filtro="Danti">Danti</button>
+        <button data-filtro="Jade">Jade</button>
+    </div>
+
+    <div class="galeria" id="galeria"></div>
+
+    <p class="vazio" id="vazio">
+        Nenhuma imagem encontrada.
+    </p>
+
+</main>
+
+<div class="modal" id="modal">
+    <button class="fechar" id="fechar">&times;</button>
+    <img id="imagemGrande" src="" alt="Imagem ampliada">
+</div>
+
+<script>
+
+/* IMAGENS DOS PERSONAGENS */
+
+const imagens = [
+    {nome: "Zack", arquivo: "Zack.png"},
+    {nome: "Noah", arquivo: "Noah.png"},
+    {nome: "Danti", arquivo: "Danti.png"},
+    {nome: "Jade", arquivo: "Jade.png"}
+];
+
+/* ELEMENTOS */
+
+const galeria = document.getElementById("galeria");
+const vazio = document.getElementById("vazio");
+const modal = document.getElementById("modal");
+const imagemGrande = document.getElementById("imagemGrande");
+
+/* MOSTRAR IMAGENS */
+
+function mostrarImagens(filtro = "todos") {
+
+    galeria.innerHTML = "";
+
+    const encontradas = imagens.filter(img =>
+        filtro === "todos" || img.nome === filtro
+    );
+
+    encontradas.forEach(img => {
+
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const conteudo = document.createElement("div");
+        conteudo.className = "conteudo";
+
+        const foto = document.createElement("img");
+        foto.src = img.arquivo;
+        foto.alt = img.nome;
+        foto.loading = "lazy";
+
+        foto.onerror = () => {
+            item.style.display = "none";
+        };
+
+        const nome = document.createElement("p");
+        nome.textContent = img.nome;
+
+        conteudo.appendChild(foto);
+        conteudo.appendChild(nome);
+
+        item.appendChild(conteudo);
+
+        item.addEventListener("click", () => {
+            imagemGrande.src = img.arquivo;
+            modal.classList.add("aberto");
+        });
+
+        galeria.appendChild(item);
+
+    });
+
+    vazio.style.display =
+        encontradas.length === 0 ? "block" : "none";
+}
+
+/* FILTROS */
+
+document.querySelectorAll(".filtros button").forEach(botao => {
+
+    botao.addEventListener("click", () => {
+
+        document.querySelector(".filtros .ativo")
+            ?.classList.remove("ativo");
+
+        botao.classList.add("ativo");
+
+        mostrarImagens(botao.dataset.filtro);
+
+    });
+
+});
+
+/* FECHAR IMAGEM */
+
+document.getElementById("fechar").addEventListener("click", () => {
+
+    modal.classList.remove("aberto");
+    imagemGrande.src = "";
+
+});
+
+modal.addEventListener("click", evento => {
+
+    if (evento.target === modal) {
+        modal.classList.remove("aberto");
+        imagemGrande.src = "";
+    }
+
+});
+
+/* INICIAR */
+
+mostrarImagens();
+
+</script>
+
+</body>
+</html>
+
